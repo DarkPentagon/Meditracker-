@@ -2,39 +2,19 @@
 
 Family Medication Manager for Android.
 
-Meditracker is planned as an offline-first Android application. Family profiles, medication records, schedules, dose history, and settings are stored locally on the device using SQLite. No online database or cloud backend is part of the product architecture.
+Meditracker is offline-first. Family profiles, medication records, schedules, dose history, and settings are stored locally using SQLite. No online database or cloud backend.
 
-> Project status: initial repository bootstrap. The application is not yet feature-complete.
+> Status: local database foundation added. Not production-ready.
 
-## Product principles
-
-- Android-first application.
-- Local SQLite storage; no Supabase, Firebase, or hosted database.
-- Family-centered medication organization.
-- Medication alarms and notifications must work offline.
+- Android-first; React, TypeScript, Vite, and Capacitor.
+- Local SQLite only; no Supabase, Firebase, or hosted database.
+- Family medication management and offline alarms.
 - No inventory-management module.
-- Preserve local records across app updates.
-- Provide explicit local backup and restore.
+- Preserve local records across compatible app updates.
+- Local backup and restore planned.
 
-## Planned modules
+Install dependencies with npm install, run npm run build, add Android with npx cap add android, then sync with npm run android.
 
-1. Family profiles and caregiver access.
-2. Medicine details and prescription instructions.
-3. Medication schedules and recurring alarms.
-4. Dose tracking: taken, skipped, pending, and missed/unconfirmed.
-5. Medication history and adherence reports.
-6. Local encrypted backup and restore.
-7. App settings, privacy, and security.
+Database initialization is native-only. Browser preview does not create an online substitute database.
 
-## Technology direction
-
-- React + TypeScript + Vite for the UI.
-- Capacitor for Android packaging.
-- SQLite for persistent local data.
-- Android local notifications and native alarm scheduling.
-
-See [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md) and [`docs/ROADMAP.md`](docs/ROADMAP.md) for the initial technical plan.
-
-## Development
-
-The initial scaffold and exact dependency versions will be established in the first implementation milestone. Do not treat this repository bootstrap as a production-ready medication reminder app.
+See docs/ARCHITECTURE.md, docs/DATABASE.md, and docs/ROADMAP.md.

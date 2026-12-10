@@ -1,53 +1,31 @@
 # Development Roadmap
 
 ## Milestone 0 — Repository foundation
-
-- Establish React/TypeScript/Vite and Capacitor project scaffold.
-- Confirm Android application ID, package versions, signing strategy, and supported Android versions.
-- Add CI checks for typecheck and production web build.
+- [x] React/TypeScript/Vite and Capacitor scaffold.
+- [x] CI workflow.
+- [ ] Confirm Android application ID, signing strategy, and supported Android versions.
 
 ## Milestone 1 — Local data foundation
-
-- Integrate SQLite and database migrations.
-- Define family members, medicines, member medications, schedules, scheduled doses, dose logs, prescriptions, allergies, medical notes, and audit events.
-- Add repository layer and sample/demo data isolated from real user records.
+- [x] SQLite integration and initial schema.
+- [x] Family, caregiver, medicine, member medication, schedule, scheduled dose, dose log, prescription, allergy, note, audit, and settings tables.
+- [x] Initial family-member repository operations.
+- [ ] Automated migration and repository tests on Android.
+- [ ] Encrypted database/storage before production health data is entered.
 
 ## Milestone 2 — Family and medicine records
-
-- Family profile management and caregiver model.
-- Medicine details and prescribed instructions.
-- Archive and restore records; no inventory tracking.
+Family profile management, caregiver model, medicine details, prescribed instructions, archive and restore. No inventory tracking.
 
 ## Milestone 3 — Schedules, alarms, and notifications
-
-- Daily, weekly, and custom recurring schedules.
-- Local notification permissions and channels.
-- Alarm/notification scheduling, snooze, actions, duplicate prevention, reboot recovery, and schedule reconciliation.
-- Validate exact-alarm requirements against target Android versions and Play policy before release.
+Recurring schedules, local notifications, snooze, duplicate prevention, reboot recovery, and reconciliation. Validate exact-alarm requirements for target Android versions.
 
 ## Milestone 4 — Dose tracking and history
-
-- Taken, skipped, pending/unconfirmed, and missed workflow.
-- Actual intake timestamp and caregiver attribution.
-- Correction/audit trail and adherence calculations with transparent denominator rules.
+Taken, skipped, pending/unconfirmed, and missed workflow; caregiver attribution, correction history, and transparent adherence calculations.
 
 ## Milestone 5 — Reports, backup, and privacy
-
-- Per-member history and PDF reports.
-- Encrypted local backup/restore with integrity checks.
-- App lock and privacy controls.
+Per-member history, PDF reports, encrypted local backup/restore, and app lock.
 
 ## Milestone 6 — Update and release workflow
-
-- GitHub Releases metadata and signed APK asset workflow.
-- In-app update check, release notes, download progress, SHA-256 verification, and Android package-installer handoff.
-- Preserve local SQLite data across compatible upgrades.
+Signed APK distribution through GitHub Releases, in-app update checks, release notes, download progress, checksum verification, and Android installer handoff. Preserve local SQLite data across compatible upgrades.
 
 ## Release gates
-
-- Typecheck and production build pass.
-- Test database migrations from previous app versions.
-- Test offline behavior and no unexpected network requests.
-- Test notifications with app foregrounded, backgrounded, force-stopped where applicable, device rebooted, and permissions denied.
-- Test backup/restore and upgrade installation with the same signing identity.
-- Clearly communicate that reminders are not a substitute for medical supervision.
+Typecheck and production build pass; migrations tested; offline behavior verified; alarms tested through background/reboot/permission-denial scenarios; backup/restore and signed upgrades tested. Reminders are not a substitute for medical supervision.
