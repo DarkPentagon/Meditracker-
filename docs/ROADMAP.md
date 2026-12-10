@@ -7,16 +7,19 @@
 
 ## Milestone 1 — Local data foundation
 - [x] SQLite integration and initial schema.
-- [x] Family, caregiver, medicine, member medication, schedule, scheduled dose, dose log, prescription, allergy, note, audit, and settings tables.
-- [x] Initial family-member repository operations.
-- [ ] Automated migration and repository tests on Android.
+- [x] Core local data tables and family repository.
+- [ ] Automated migration/repository tests on Android.
 - [ ] Encrypted database/storage before production health data is entered.
 
 ## Milestone 2 — Family and medicine records
-Family profile management, caregiver model, medicine details, prescribed instructions, archive and restore. No inventory tracking.
+- [x] Create and list family profiles; archive and restore profiles.
+- [x] Register medicines and browse the local medicine library.
+- [x] Assign medicines to family members with prescribed dose, instructions, doctor, and dates.
+- [x] Archive medicine assignments.
+- [ ] Edit existing family and medicine records; add tests and validate on Android.
 
 ## Milestone 3 — Schedules, alarms, and notifications
-Recurring schedules, local notifications, snooze, duplicate prevention, reboot recovery, and reconciliation. Validate exact-alarm requirements for target Android versions.
+Recurring schedules, local notifications, snooze, duplicate prevention, reboot recovery, and reconciliation. Validate exact-alarm requirements.
 
 ## Milestone 4 — Dose tracking and history
 Taken, skipped, pending/unconfirmed, and missed workflow; caregiver attribution, correction history, and transparent adherence calculations.
@@ -25,7 +28,7 @@ Taken, skipped, pending/unconfirmed, and missed workflow; caregiver attribution,
 Per-member history, PDF reports, encrypted local backup/restore, and app lock.
 
 ## Milestone 6 — Update and release workflow
-Signed APK distribution through GitHub Releases, in-app update checks, release notes, download progress, checksum verification, and Android installer handoff. Preserve local SQLite data across compatible upgrades.
+Signed APK distribution, in-app update checks, release notes, checksum verification, and Android installer handoff. Preserve SQLite data across compatible upgrades.
 
 ## Release gates
-Typecheck and production build pass; migrations tested; offline behavior verified; alarms tested through background/reboot/permission-denial scenarios; backup/restore and signed upgrades tested. Reminders are not a substitute for medical supervision.
+Typecheck/build pass; migrations tested; offline behavior verified; alarms tested through background/reboot/permission-denial scenarios; backup/restore and signed upgrades tested. Reminders are not a substitute for medical supervision.

@@ -1,20 +1,15 @@
 # Meditracker
 
-Family Medication Manager for Android.
+Family Medication Manager for Android. Offline-first records are stored locally in SQLite; there is no online database or cloud backend.
 
-Meditracker is offline-first. Family profiles, medication records, schedules, dose history, and settings are stored locally using SQLite. No online database or cloud backend.
+> Status: Phase 2 family and medicine workflows implemented. Not production-ready.
 
-> Status: local database foundation added. Not production-ready.
+- React, TypeScript, Vite, and Capacitor; Android-first.
+- Create, list, archive, and restore family profiles.
+- Register medicines and assign them to family members with prescribed dose and instruction fields.
+- No inventory tracking; local backup/restore is planned.
+- Encryption, automated tests, and Android device validation remain release blockers.
 
-- Android-first; React, TypeScript, Vite, and Capacitor.
-- Local SQLite only; no Supabase, Firebase, or hosted database.
-- Family medication management and offline alarms.
-- No inventory-management module.
-- Preserve local records across compatible app updates.
-- Local backup and restore planned.
+Run `npm install`, `npm run build`, `npx cap add android`, then `npm run android`. SQLite initialization is native-only; browser preview does not use a cloud substitute.
 
-Install dependencies with npm install, run npm run build, add Android with npx cap add android, then sync with npm run android.
-
-Database initialization is native-only. Browser preview does not create an online substitute database.
-
-See docs/ARCHITECTURE.md, docs/DATABASE.md, and docs/ROADMAP.md.
+See `docs/ARCHITECTURE.md`, `docs/DATABASE.md`, and `docs/ROADMAP.md`.

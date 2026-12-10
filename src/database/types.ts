@@ -1,12 +1,7 @@
-export type DoseOutcome = 'taken' | 'skipped' | 'missed';
-export type DoseStatus = 'pending' | DoseOutcome;
-export type RecurrenceType = 'daily' | 'weekly' | 'custom' | 'once';
-export interface FamilyMember {
-  id: string; display_name: string; date_of_birth: string | null; relationship: string | null;
-  phone: string | null; emergency_contact_name: string | null; emergency_contact_phone: string | null;
-  notes: string | null; is_active: 0 | 1; created_at: string; updated_at: string; archived_at: string | null;
-}
-export interface CreateFamilyMemberInput {
-  displayName: string; dateOfBirth?: string; relationship?: string; phone?: string;
-  emergencyContactName?: string; emergencyContactPhone?: string; notes?: string;
-}
+export type DoseOutcome='taken'|'skipped'|'missed'; export type DoseStatus='pending'|DoseOutcome; export type RecurrenceType='daily'|'weekly'|'custom'|'once';
+export interface FamilyMember{id:string;display_name:string;date_of_birth:string|null;relationship:string|null;phone:string|null;emergency_contact_name:string|null;emergency_contact_phone:string|null;notes:string|null;is_active:0|1;created_at:string;updated_at:string;archived_at:string|null}
+export interface CreateFamilyMemberInput{displayName:string;dateOfBirth?:string;relationship?:string;phone?:string;emergencyContactName?:string;emergencyContactPhone?:string;notes?:string}
+export interface Medicine{id:string;name:string;generic_name:string|null;brand_name:string|null;strength:string|null;dosage_form:string|null;route:string|null;description:string|null;created_at:string;updated_at:string;archived_at:string|null}
+export interface CreateMedicineInput{name:string;genericName?:string;brandName?:string;strength?:string;dosageForm?:string;route?:string;description?:string}
+export interface MemberMedication{id:string;family_member_id:string;medicine_id:string;prescribed_dose:string;instructions:string|null;meal_instruction:string|null;prescribing_doctor:string|null;prescription_reference:string|null;start_date:string|null;end_date:string|null;is_active:0|1;created_at:string;updated_at:string;archived_at:string|null;medicine_name?:string;medicine_strength?:string|null;member_name?:string}
+export interface AssignMedicineInput{familyMemberId:string;medicineId:string;prescribedDose:string;instructions?:string;mealInstruction?:string;prescribingDoctor?:string;startDate?:string;endDate?:string}
