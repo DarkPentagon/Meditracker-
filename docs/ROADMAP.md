@@ -33,7 +33,9 @@
 
 ## Milestone 5 — Dashboard and family overview
 - [x] At-a-glance summary for pending, overdue, due-today, and taken-today doses.
-- [ ] Per-member dashboard filters and adherence summaries.
+- [x] Filter reminder dashboard and dose history by family member.
+- [x] Show 30-day per-member taken/skipped summaries and confirmed-dose share; pending/unconfirmed doses are excluded.
+- [ ] Caregiver attribution, correction history, and date-range export.
 
 ## Milestone 6 — Reports, backup, and privacy
 Per-member history, PDF reports, and encrypted local backup/restore. No PIN, password, biometric login, or app lock is planned.
