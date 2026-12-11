@@ -26,7 +26,10 @@
 - [ ] Add editing/cancellation of schedules and stale notification cleanup.
 
 ## Milestone 4 — Dose tracking and history
-Taken, skipped, pending/unconfirmed, and missed workflow; caregiver attribution, correction history, and transparent adherence calculations.
+- [x] Explicit Taken and Skipped actions saved to dose history.
+- [x] Show pending and overdue doses without automatically marking them missed.
+- [x] Cancel a dose reminder after a caregiver records an outcome.
+- [ ] Caregiver attribution, correction history, and transparent adherence calculations.
 
 ## Milestone 5 — Reports, backup, and privacy
 Per-member history, PDF reports, encrypted local backup/restore, and app lock.
