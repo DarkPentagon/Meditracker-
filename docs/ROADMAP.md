@@ -31,10 +31,14 @@
 - [x] Cancel a dose reminder after a caregiver records an outcome.
 - [ ] Caregiver attribution, correction history, and transparent adherence calculations.
 
-## Milestone 5 — Reports, backup, and privacy
-Per-member history, PDF reports, encrypted local backup/restore, and app lock.
+## Milestone 5 — Dashboard and family overview
+- [x] At-a-glance summary for pending, overdue, due-today, and taken-today doses.
+- [ ] Per-member dashboard filters and adherence summaries.
 
-## Milestone 6 — Update and release workflow
+## Milestone 6 — Reports, backup, and privacy
+Per-member history, PDF reports, and encrypted local backup/restore. No PIN, password, biometric login, or app lock is planned.
+
+## Milestone 7 — Update and release workflow
 Signed APK distribution, in-app update checks, release notes, checksum verification, and Android installer handoff. Preserve SQLite data across compatible upgrades.
 
 ## Release gates
