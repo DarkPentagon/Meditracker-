@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#00bfa5"/><stop offset=".52" stop-color="#087f61"/><stop offset="1" stop-color="#003d36"/></linearGradient>
+    <linearGradient id="heart" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#fff"/><stop offset="1" stop-color="#c8fff0"/></linearGradient>
+    <linearGradient id="green" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#a7ff38"/><stop offset="1" stop-color="#00b86b"/></linearGradient>
+  </defs>
+  <rect width="512" height="512" rx="112" fill="url(#bg)"/>
+  <path d="M256 420C220 389 91 291 91 183c0-62 44-105 101-105 31 0 54 15 64 39 10-24 33-39 64-39 57 0 101 43 101 105 0 108-129 206-165 237Z" fill="url(#heart)" opacity=".98"/>
+  <path d="M256 380C220 349 128 274 128 190c0-40 27-69 64-69 31 0 51 20 64 47 13-27 33-47 64-47 37 0 64 29 64 69 0 84-92 159-128 190Z" fill="#087f61"/>
+  <g fill="#eafff8"><circle cx="207" cy="204" r="30"/><circle cx="305" cy="204" r="30"/><circle cx="256" cy="250" r="25"/><path d="M158 294c0-31 22-53 49-53s49 22 49 53v20h-98zM256 310v-16c0-31 22-53 49-53s49 22 49 53v20H256z"/></g>
+  <circle cx="365" cy="137" r="67" fill="url(#green)" stroke="#fff" stroke-width="12"/>
+  <path d="M355 97h20v30h30v20h-30v30h-20v-30h-30v-20h30z" fill="#fff"/>
+  <g transform="translate(74 332) rotate(-35 85 42)"><rect x="8" y="8" width="154" height="68" rx="34" fill="#fff"/><path d="M85 8h43a34 34 0 0 1 0 68H85z" fill="url(#green)"/><path d="M85 8v68" stroke="#087f61" stroke-width="5"/></g>
+  <g transform="translate(320 315)"><rect x="0" y="0" width="126" height="104" rx="19" fill="#fff"/><path d="M12 22h102v70H12z" fill="#e9fff7"/><path d="M25 42h16v13H25zm30 0h16v13H55zm30 0h16v13H85zM25 67h16v13H25zm30 0h16v13H55z" fill="#00a96b"/><path d="M26 0v-10m74 10v-10" stroke="#fff" stroke-width="10" stroke-linecap="round"/></g>
+  <g transform="translate(395 402)"><path d="M0-35c-19 0-27 14-27 31v18l-12 16h78L27 14V-4c0-17-8-31-27-31Z" fill="url(#green)" stroke="#fff" stroke-width="9" stroke-linejoin="round"/><circle cy="39" r="8" fill="#fff"/></g>
+</svg>
