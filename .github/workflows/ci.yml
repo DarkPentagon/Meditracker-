@@ -1,4 +1,4 @@
-name: CI
+name: CI and Android APK
 
 on:
   push:
@@ -16,3 +16,57 @@ jobs:
           node-version: 22
       - run: npm install
       - run: npm run build
+
+  android-debug-apk:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+      - run: npm install
+      - run: npm run build
+      - name: Generate Android project
+        run: npx cap add android
+      - name: Sync Capacitor
+        run: npx cap sync android
+      - name: Apply Meditracker launcher icon
+        shell: bash
+        run: |
+          mkdir -p android/app/src/main/res/drawable android/app/src/main/res/mipmap-anydpi-v26
+          cat > android/app/src/main/res/drawable/meditracker_launcher_foreground.xml <<'EOF'
+          <vector xmlns:android="http://schemas.android.com/apk/res/android"
+              android:width="108dp" android:height="108dp"
+              android:viewportWidth="108" android:viewportHeight="108">
+              <path android:fillColor="#087F61" android:pathData="M0,0h108v108h-108z"/>
+              <path android:fillColor="#FFFFFF" android:pathData="M54,91C43,81 18,62 18,39C18,25 28,15 41,15C47,15 52,18 54,24C56,18 61,15 67,15C80,15 90,25 90,39C90,62 65,81 54,91Z"/>
+              <path android:fillColor="#087F61" android:pathData="M54,81C44,72 27,58 27,41C27,31 33,24 42,24C48,24 52,29 54,34C56,29 60,24 66,24C75,24 81,31 81,41C81,58 64,72 54,81Z"/>
+              <path android:fillColor="#E9FFF7" android:pathData="M40,39a6,6 0,1 0,0.1 0 M68,39a6,6 0,1 0,0.1 0 M54,49a5,5 0,1 0,0.1 0"/>
+              <path android:fillColor="#E9FFF7" android:pathData="M31,62c0,-9 5,-14 11,-14s11,5 11,14v5h-22z M55,62c0,-9 5,-14 11,-14s11,5 11,14v5h-22z"/>
+              <path android:fillColor="#A7FF38" android:pathData="M79,9h6v8h8v6h-8v8h-6v-8h-8v-6h8z"/>
+            </vector>
+          EOF
+          cat > android/app/src/main/res/mipmap-anydpi-v26/ic_launcher.xml <<'EOF'
+          <adaptive-icon xmlns:android="http://schemas.android.com/apk/res/android">
+              <background android:drawable="@color/meditracker_icon_background"/>
+              <foreground android:drawable="@drawable/meditracker_launcher_foreground"/>
+          </adaptive-icon>
+          EOF
+          cat > android/app/src/main/res/values/meditracker_icon.xml <<'EOF'
+          <resources>
+              <color name="meditracker_icon_background">#087F61</color>
+          </resources>
+          EOF
+          sed -i 's#@mipmap/ic_launcher#@mipmap/ic_launcher#g' android/app/src/main/AndroidManifest.xml
+      - name: Build debug APK
+        run: cd android && ./gradlew assembleDebug
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Meditracker-debug-apk
+          path: android/app/build/outputs/apk/debug/app-debug.apk
+          if-no-files-found: error
+          retention-days: 30
