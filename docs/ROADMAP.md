@@ -23,7 +23,9 @@
 - [x] Request Android notification permission and schedule local notifications.
 - [x] Five-minute snooze action.
 - [ ] Test notification delivery, reboot recovery, exact-alarm behavior, permission denial, and battery restrictions on physical Android devices.
-- [ ] Add editing/cancellation of schedules and stale notification cleanup.
+- [x] Edit or cancel active schedules, remove pending future doses for regeneration, and clear obsolete local reminders.
+- [x] Keep confirmed dose logs and unconfirmed past-dose records when schedules change or stop.
+- [x] Record schedule edits and cancellations in the local audit log.
 
 ## Milestone 4 — Dose tracking and history
 - [x] Explicit Taken and Skipped actions saved to dose history.
@@ -44,4 +46,4 @@ Per-member history, PDF reports, and encrypted local backup/restore. No PIN, pas
 Signed APK distribution, in-app update checks, release notes, checksum verification, and Android installer handoff. Preserve SQLite data across compatible upgrades.
 
 ## Release gates
-Typecheck/build pass; migrations tested; offline behavior verified; alarms tested through background/reboot/permission-denial scenarios; backup/restore and signed upgrades tested. Reminders are not a substitute for medical supervision.
+Typecheck/build pass; schedule-edit/cancel history and notification cleanup verified; offline behavior verified; alarms tested through background/reboot/permission-denial scenarios; backup/restore and signed upgrades tested. Reminders are not a substitute for medical supervision.

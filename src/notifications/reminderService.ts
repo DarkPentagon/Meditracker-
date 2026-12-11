@@ -23,7 +23,7 @@ export async function syncMedicationReminders():Promise<void>{
   if(permission.display!=='granted')return;
   const doses=await listUpcomingDoses(450);
   const pending=await LocalNotifications.getPending();
-  const existing=new Set(pending.notifications.map(n=>n.id));
+  const desired=new Set(doses.map(d=>d.notification_id).filter((id):id is number=>Boolean(id)));const stale=pending.notifications.filter(n=>typeof n.extra?.doseId==='string'&&!desired.has(n.id));if(stale.length)await LocalNotifications.cancel({notifications:stale.map(n=>({id:n.id}))});const existing=new Set(pending.notifications.filter(n=>desired.has(n.id)).map(n=>n.id));
   const notifications=[] as {id:number;title:string;body:string;schedule:{at:Date};extra:{doseId:string}}[];
   for(const dose of doses){
     if(!dose.notification_id||existing.has(dose.notification_id))continue;
