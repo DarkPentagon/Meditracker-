@@ -23,16 +23,29 @@
 - [x] Request Android notification permission and schedule local notifications.
 - [x] Five-minute snooze action.
 - [ ] Test notification delivery, reboot recovery, exact-alarm behavior, permission denial, and battery restrictions on physical Android devices.
-- [ ] Add editing/cancellation of schedules and stale notification cleanup.
+- [x] Edit or cancel active schedules, remove pending future doses for regeneration, and clear obsolete local reminders.
+- [x] Keep confirmed dose logs and unconfirmed past-dose records when schedules change or stop.
+- [x] Record schedule edits and cancellations in the local audit log.
 
 ## Milestone 4 — Dose tracking and history
-Taken, skipped, pending/unconfirmed, and missed workflow; caregiver attribution, correction history, and transparent adherence calculations.
+- [x] Explicit Taken and Skipped actions saved to dose history.
+- [x] Show pending and overdue doses without automatically marking them missed.
+- [x] Cancel a dose reminder after a caregiver records an outcome.
+- [x] Correct a confirmed dose outcome with a required reason and immutable correction history.
+- [x] Filter dose history by Manila-local date range and export CSV locally.
+- [x] Caregiver attribution is not planned.
 
-## Milestone 5 — Reports, backup, and privacy
-Per-member history, PDF reports, encrypted local backup/restore, and app lock.
+## Milestone 5 — Dashboard and family overview
+- [x] At-a-glance summary for pending, overdue, due-today, and taken-today doses.
+- [x] Filter reminder dashboard and dose history by family member.
+- [x] Show 30-day per-member taken/skipped summaries and confirmed-dose share; pending/unconfirmed doses are excluded.
 
-## Milestone 6 — Update and release workflow
+
+## Milestone 6 — Reports, backup, and privacy
+Per-member history, PDF reports, and encrypted local backup/restore. No PIN, password, biometric login, or app lock is planned.
+
+## Milestone 7 — Update and release workflow
 Signed APK distribution, in-app update checks, release notes, checksum verification, and Android installer handoff. Preserve SQLite data across compatible upgrades.
 
 ## Release gates
-Typecheck/build pass; migrations tested; offline behavior verified; alarms tested through background/reboot/permission-denial scenarios; backup/restore and signed upgrades tested. Reminders are not a substitute for medical supervision.
+Typecheck/build pass; schedule-edit/cancel and dose-correction history verified; date-range CSV export verified; offline behavior verified; alarms tested through background/reboot/permission-denial scenarios; backup/restore and signed upgrades tested. Reminders are not a substitute for medical supervision.

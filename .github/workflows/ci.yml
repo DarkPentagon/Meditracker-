@@ -23,6 +23,7 @@ jobs:
       - run: npm run build
 
   android-release-apk:
+    if: github.event_name == 'push'
     runs-on: ubuntu-latest
     permissions:
       contents: write

@@ -1,5 +1,5 @@
 export const DATABASE_NAME = 'meditracker';
-export const DATABASE_VERSION = 1;
+export const DATABASE_VERSION = 2;
 export const INITIAL_SCHEMA = `
 PRAGMA foreign_keys = ON;
 CREATE TABLE IF NOT EXISTS schema_migrations (version INTEGER PRIMARY KEY, applied_at TEXT NOT NULL);
@@ -10,6 +10,7 @@ CREATE TABLE IF NOT EXISTS member_medications (id TEXT PRIMARY KEY, family_membe
 CREATE TABLE IF NOT EXISTS medication_schedules (id TEXT PRIMARY KEY, member_medication_id TEXT NOT NULL REFERENCES member_medications(id) ON DELETE RESTRICT, recurrence_type TEXT NOT NULL CHECK(recurrence_type IN ('daily','weekly','custom','once')), interval_value INTEGER NOT NULL DEFAULT 1 CHECK(interval_value > 0), weekdays_json TEXT, times_json TEXT NOT NULL, start_date TEXT NOT NULL, end_date TEXT, timezone TEXT NOT NULL DEFAULT 'Asia/Manila', reminder_enabled INTEGER NOT NULL DEFAULT 1 CHECK(reminder_enabled IN (0,1)), snooze_minutes INTEGER NOT NULL DEFAULT 5 CHECK(snooze_minutes BETWEEN 1 AND 120), is_active INTEGER NOT NULL DEFAULT 1 CHECK(is_active IN (0,1)), created_at TEXT NOT NULL, updated_at TEXT NOT NULL, archived_at TEXT);
 CREATE TABLE IF NOT EXISTS scheduled_doses (id TEXT PRIMARY KEY, schedule_id TEXT NOT NULL REFERENCES medication_schedules(id) ON DELETE RESTRICT, member_medication_id TEXT NOT NULL REFERENCES member_medications(id) ON DELETE RESTRICT, due_at TEXT NOT NULL, status TEXT NOT NULL DEFAULT 'pending' CHECK(status IN ('pending','taken','skipped','missed')), notification_id INTEGER, created_at TEXT NOT NULL, updated_at TEXT NOT NULL, UNIQUE(schedule_id,due_at));
 CREATE TABLE IF NOT EXISTS dose_logs (id TEXT PRIMARY KEY, scheduled_dose_id TEXT NOT NULL UNIQUE REFERENCES scheduled_doses(id) ON DELETE RESTRICT, outcome TEXT NOT NULL CHECK(outcome IN ('taken','skipped','missed')), recorded_at TEXT NOT NULL, actual_taken_at TEXT, recorded_by_caregiver_id TEXT REFERENCES caregivers(id) ON DELETE SET NULL, reason TEXT, correction_of_log_id TEXT REFERENCES dose_logs(id) ON DELETE RESTRICT, created_at TEXT NOT NULL);
+CREATE TABLE IF NOT EXISTS dose_log_corrections (id TEXT PRIMARY KEY, dose_log_id TEXT NOT NULL REFERENCES dose_logs(id) ON DELETE RESTRICT, previous_outcome TEXT NOT NULL CHECK(previous_outcome IN ('taken','skipped','missed')), corrected_outcome TEXT NOT NULL CHECK(corrected_outcome IN ('taken','skipped','missed')), previous_actual_taken_at TEXT, previous_reason TEXT, correction_reason TEXT NOT NULL, corrected_at TEXT NOT NULL, created_at TEXT NOT NULL);
 CREATE TABLE IF NOT EXISTS prescriptions (id TEXT PRIMARY KEY, family_member_id TEXT NOT NULL REFERENCES family_members(id) ON DELETE RESTRICT, member_medication_id TEXT REFERENCES member_medications(id) ON DELETE SET NULL, doctor_name TEXT, clinic_name TEXT, issued_date TEXT, notes TEXT, local_document_uri TEXT, created_at TEXT NOT NULL, updated_at TEXT NOT NULL);
 CREATE TABLE IF NOT EXISTS allergies (id TEXT PRIMARY KEY, family_member_id TEXT NOT NULL REFERENCES family_members(id) ON DELETE RESTRICT, substance TEXT NOT NULL, reaction TEXT, severity TEXT CHECK(severity IN ('mild','moderate','severe','unknown')), notes TEXT, created_at TEXT NOT NULL, updated_at TEXT NOT NULL);
 CREATE TABLE IF NOT EXISTS medical_notes (id TEXT PRIMARY KEY, family_member_id TEXT NOT NULL REFERENCES family_members(id) ON DELETE RESTRICT, title TEXT NOT NULL, body TEXT NOT NULL, noted_at TEXT, created_at TEXT NOT NULL, updated_at TEXT NOT NULL);
@@ -19,5 +20,6 @@ CREATE INDEX IF NOT EXISTS idx_member_medications_member ON member_medications(f
 CREATE INDEX IF NOT EXISTS idx_schedules_medication ON medication_schedules(member_medication_id,is_active);
 CREATE INDEX IF NOT EXISTS idx_doses_due_at ON scheduled_doses(due_at,status);
 CREATE INDEX IF NOT EXISTS idx_doses_medication ON scheduled_doses(member_medication_id,due_at);
+CREATE INDEX IF NOT EXISTS idx_dose_corrections_log ON dose_log_corrections(dose_log_id,corrected_at);
 CREATE INDEX IF NOT EXISTS idx_allergies_member ON allergies(family_member_id);
 `;
