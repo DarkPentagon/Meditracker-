@@ -12,14 +12,18 @@
 - [ ] Encrypted database/storage before production health data is entered.
 
 ## Milestone 2 — Family and medicine records
-- [x] Create and list family profiles; archive and restore profiles.
-- [x] Register medicines and browse the local medicine library.
-- [x] Assign medicines to family members with prescribed dose, instructions, doctor, and dates.
-- [x] Archive medicine assignments.
-- [ ] Edit existing family and medicine records; add tests and validate on Android.
+- [x] Create/list/archive/restore family profiles.
+- [x] Register medicines and browse local medicine library.
+- [x] Assign medicines with prescribed dose and instructions.
+- [ ] Edit records and add automated repository/UI tests.
 
 ## Milestone 3 — Schedules, alarms, and notifications
-Recurring schedules, local notifications, snooze, duplicate prevention, reboot recovery, and reconciliation. Validate exact-alarm requirements.
+- [x] Daily, selected-weekday, and one-time schedules.
+- [x] Generate a rolling 14-day local dose/reminder queue.
+- [x] Request Android notification permission and schedule local notifications.
+- [x] Five-minute snooze action.
+- [ ] Test notification delivery, reboot recovery, exact-alarm behavior, permission denial, and battery restrictions on physical Android devices.
+- [ ] Add editing/cancellation of schedules and stale notification cleanup.
 
 ## Milestone 4 — Dose tracking and history
 Taken, skipped, pending/unconfirmed, and missed workflow; caregiver attribution, correction history, and transparent adherence calculations.
