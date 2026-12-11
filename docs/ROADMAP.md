@@ -45,7 +45,9 @@
 Per-member history, PDF reports, and encrypted local backup/restore. No PIN, password, biometric login, or app lock is planned.
 
 ## Milestone 7 — Update and release workflow
-Signed APK distribution, in-app update checks, release notes, checksum verification, and Android installer handoff. Preserve SQLite data across compatible upgrades.
+- [x] Check the latest public GitHub release in-app and open its APK download link.
+- [x] Stamp the release version into the Android app at build time.
+- [ ] Configure a persistent signing key for compatible upgrades; the prior temporary debug key cannot update the already-installed copy.
 
 ## Release gates
 Typecheck/build pass; schedule-edit/cancel and dose-correction history verified; date-range CSV export verified; offline behavior verified; alarms tested through background/reboot/permission-denial scenarios; backup/restore and signed upgrades tested. Reminders are not a substitute for medical supervision.

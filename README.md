@@ -16,6 +16,7 @@ Family Medication Manager for Android. Offline-first records are stored locally 
 - Confirmed dose history and past unconfirmed doses are retained when a schedule changes or stops.
 - Cancel the matching pending reminder when a dose is confirmed.
 - Keep unconfirmed reminders pending; the app does not automatically label them missed.
+- Check the latest GitHub release in-app and open its versioned APK download. Android still requires a compatible signing key to replace the installed app.
 - No inventory tracking, cloud sync, or online account.
 
 ## Development

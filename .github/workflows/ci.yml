@@ -36,6 +36,16 @@ jobs:
         with:
           distribution: temurin
           java-version: '21'
+      - name: Set release version
+        shell: bash
+        run: |
+          if [[ "${GITHUB_REF_TYPE}" == "tag" ]]; then
+            VERSION="${GITHUB_REF_NAME}"
+          else
+            VERSION="v1.0.${GITHUB_RUN_NUMBER}"
+          fi
+          echo "VERSION=${VERSION}" >> "$GITHUB_ENV"
+          echo "VITE_APP_VERSION=${VERSION}" >> "$GITHUB_ENV"
       - run: npm install
       - run: npm run build
       - name: Generate Android project
@@ -85,13 +95,7 @@ jobs:
       - name: Build release APK
         run: cd android && ./gradlew assembleRelease
       - name: Rename APK with version
-        run: |
-          if [[ "${GITHUB_REF_TYPE}" == "tag" ]]; then
-            VERSION="${GITHUB_REF_NAME}"
-          else
-            VERSION="v1.0.${GITHUB_RUN_NUMBER}"
-          fi
-          cp android/app/build/outputs/apk/release/app-release.apk "Meditracker-${VERSION}.apk"
+        run: cp android/app/build/outputs/apk/release/app-release.apk "Meditracker-${VERSION}.apk"
       - uses: actions/upload-artifact@v4
         with:
           name: Meditracker-release-apk
