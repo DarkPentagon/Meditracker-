@@ -71,7 +71,7 @@ jobs:
           marker = "release {"
           if marker not in s:
               raise SystemExit("Release build type not found")
-          s = s.replace(marker, marker + "\\n            signingConfig signingConfigs.debug", 1)
+          s = s.replace(marker, marker + "\n            signingConfig signingConfigs.debug", 1)
           p.write_text(s)
           PY
       - name: Build release APK
