@@ -25,3 +25,7 @@ Run `npm install`, `npm run build`, `npx cap add android`, then `npm run android
 - A recorded **Skipped** dose is a user-entered record, not a recommendation. Meditracker does not calculate doses, advise on missed doses, or determine whether a medicine should be taken.
 - The app does not automatically mark overdue or unconfirmed reminders as missed.
 - The current Android CI artifact uses debug-key signing for testing and is not a Play Store production-signed release.
+
+
+### App access
+Meditracker does not require an account, PIN, password, biometric login, or app lock. The app opens directly to the local family medication workspace. Database encryption and encrypted backup remain separate data-protection considerations.
