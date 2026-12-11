@@ -11,6 +11,8 @@ Family Medication Manager for Android. Offline-first records are stored locally 
 - Request Android notification permission and snooze a reminder.
 - Record a scheduled dose as **Taken** or **Skipped** and review the confirmed dose history.
 - Edit or cancel active medication schedules. Edits regenerate pending future doses; cancellation removes pending future doses, and obsolete local notifications are cleaned up.
+- Correct a confirmed dose with a required reason and review its preserved correction history.
+- Filter confirmed dose history by date and export it as a local CSV, including correction history.
 - Confirmed dose history and past unconfirmed doses are retained when a schedule changes or stops.
 - Cancel the matching pending reminder when a dose is confirmed.
 - Keep unconfirmed reminders pending; the app does not automatically label them missed.

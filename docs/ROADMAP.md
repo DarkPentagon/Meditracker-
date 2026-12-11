@@ -31,13 +31,15 @@
 - [x] Explicit Taken and Skipped actions saved to dose history.
 - [x] Show pending and overdue doses without automatically marking them missed.
 - [x] Cancel a dose reminder after a caregiver records an outcome.
-- [ ] Dose record correction history and date-range export. Caregiver attribution is not planned.
+- [x] Correct a confirmed dose outcome with a required reason and immutable correction history.
+- [x] Filter dose history by Manila-local date range and export CSV locally.
+- [x] Caregiver attribution is not planned.
 
 ## Milestone 5 — Dashboard and family overview
 - [x] At-a-glance summary for pending, overdue, due-today, and taken-today doses.
 - [x] Filter reminder dashboard and dose history by family member.
 - [x] Show 30-day per-member taken/skipped summaries and confirmed-dose share; pending/unconfirmed doses are excluded.
-- [ ] Caregiver attribution, correction history, and date-range export.
+
 
 ## Milestone 6 — Reports, backup, and privacy
 Per-member history, PDF reports, and encrypted local backup/restore. No PIN, password, biometric login, or app lock is planned.
@@ -46,4 +48,4 @@ Per-member history, PDF reports, and encrypted local backup/restore. No PIN, pas
 Signed APK distribution, in-app update checks, release notes, checksum verification, and Android installer handoff. Preserve SQLite data across compatible upgrades.
 
 ## Release gates
-Typecheck/build pass; schedule-edit/cancel history and notification cleanup verified; offline behavior verified; alarms tested through background/reboot/permission-denial scenarios; backup/restore and signed upgrades tested. Reminders are not a substitute for medical supervision.
+Typecheck/build pass; schedule-edit/cancel and dose-correction history verified; date-range CSV export verified; offline behavior verified; alarms tested through background/reboot/permission-denial scenarios; backup/restore and signed upgrades tested. Reminders are not a substitute for medical supervision.
