@@ -2,15 +2,26 @@
 
 Family Medication Manager for Android. Offline-first records are stored locally in SQLite; there is no online database or cloud backend.
 
-> Status: Phase 3 scheduling and local reminder workflows implemented in source. Android validation is still required.
+## Current features
 
 - Create and manage family profiles and medicine records.
 - Assign medicines with prescribed instructions.
 - Create daily, selected-weekday, and one-time reminder schedules.
 - Queue upcoming reminders locally for the next 14 days and refresh the queue when the app opens.
-- Request Android notification permission and snooze a reminder for five minutes.
+- Request Android notification permission and snooze a reminder.
+- Record a scheduled dose as **Taken** or **Skipped** and review the confirmed dose history.
+- Cancel the matching pending reminder when a dose is confirmed.
+- Keep unconfirmed reminders pending; the app does not automatically label them missed.
 - No inventory tracking, cloud sync, or online account.
+
+## Development
 
 Run `npm install`, `npm run build`, `npx cap add android`, then `npm run android`. SQLite and notifications are native-only; browser preview does not provide local Android alarms.
 
-Android may defer reminders due to battery restrictions or notification permissions. Test behavior on target Android versions before relying on reminders. The app does not calculate or recommend doses. Database encryption and backup remain release blockers for real medical data.
+## Important safety and privacy notes
+
+- The current SQLite connection is configured with `no-encryption`. Do not enter real medical or personal health data until database encryption and a secure backup/restore design have been implemented and tested.
+- Android may defer reminders due to battery restrictions, notification permissions, device reboot, or manufacturer-specific power management. Test on target Android devices before relying on reminders.
+- A recorded **Skipped** dose is a user-entered record, not a recommendation. Meditracker does not calculate doses, advise on missed doses, or determine whether a medicine should be taken.
+- The app does not automatically mark overdue or unconfirmed reminders as missed.
+- The current Android CI artifact uses debug-key signing for testing and is not a Play Store production-signed release.
