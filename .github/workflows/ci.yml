@@ -120,11 +120,11 @@ jobs:
           source = re.sub('versionName *"[^"]+"', 'versionName "' + os.environ["VERSION"] + '"', source, count=1)
           path.write_text(source)
           PY
+      - name: Build release APK
+        run: cd android && ./gradlew assembleRelease
       - name: Remove signing keystore
         if: always()
         run: rm -f android/app/meditracker-release.p12
-      - name: Build release APK
-        run: cd android && ./gradlew assembleRelease
       - name: Rename APK with version
         run: cp android/app/build/outputs/apk/release/app-release.apk "Meditracker-${VERSION}.apk"
       - uses: actions/upload-artifact@v4
