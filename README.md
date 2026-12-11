@@ -29,3 +29,7 @@ Run `npm install`, `npm run build`, `npx cap add android`, then `npm run android
 
 ### App access
 Meditracker does not require an account, PIN, password, biometric login, or app lock. The app opens directly to the local family medication workspace. Database encryption and encrypted backup remain separate data-protection considerations.
+
+
+### Family summaries
+The dashboard can be filtered by family member and shows a 30-day confirmed-dose summary. The displayed percentage is taken divided by taken plus skipped records; pending or unconfirmed doses are excluded and it should not be interpreted as a clinical adherence assessment.
