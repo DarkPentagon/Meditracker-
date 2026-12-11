@@ -45,7 +45,10 @@
 Per-member history, PDF reports, and encrypted local backup/restore. No PIN, password, biometric login, or app lock is planned.
 
 ## Milestone 7 — Update and release workflow
-Signed APK distribution, in-app update checks, release notes, checksum verification, and Android installer handoff. Preserve SQLite data across compatible upgrades.
+- [x] Check the latest public GitHub release in-app and open its APK download link.
+- [x] Stamp the release version into the Android app at build time.
+- [x] Give the replacement app a separate Android package ID so it can be installed without removing the legacy app or its local records. The new app starts with a separate empty database; Android does not allow an update in place because the legacy signing key is unavailable.
+- [ ] Configure and verify a persistent private signing key in GitHub Actions secrets before publishing APKs; keep it for every future release of the new package.
 
 ## Release gates
 Typecheck/build pass; schedule-edit/cancel and dose-correction history verified; date-range CSV export verified; offline behavior verified; alarms tested through background/reboot/permission-denial scenarios; backup/restore and signed upgrades tested. Reminders are not a substitute for medical supervision.
