@@ -1,7 +1,7 @@
 import type { CapacitorConfig } from '@capacitor/cli';
 
 const config: CapacitorConfig = {
-  appId: 'com.darkpentagon.meditracker',
+  appId: 'com.darkpentagon.meditracker.v2',
   appName: 'Meditracker',
   webDir: 'dist',
   bundledWebRuntime: false,

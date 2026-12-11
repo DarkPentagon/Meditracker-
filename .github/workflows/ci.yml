@@ -46,6 +46,7 @@ jobs:
           fi
           echo "VERSION=${VERSION}" >> "$GITHUB_ENV"
           echo "VITE_APP_VERSION=${VERSION}" >> "$GITHUB_ENV"
+          echo "ANDROID_VERSION_CODE=${GITHUB_RUN_NUMBER}" >> "$GITHUB_ENV"
       - run: npm install
       - run: npm run build
       - name: Generate Android project
@@ -79,19 +80,49 @@ jobs:
               <color name="meditracker_icon_background">#087F61</color>
           </resources>
           EOF
-      - name: Configure installable release APK signing
+      - name: Configure persistent release APK signing
+        shell: bash
+        env:
+          MEDITRACKER_KEYSTORE_BASE64: ${{ secrets.MEDITRACKER_KEYSTORE_BASE64 }}
+          MEDITRACKER_KEYSTORE_PASSWORD: ${{ secrets.MEDITRACKER_KEYSTORE_PASSWORD }}
+          MEDITRACKER_KEY_ALIAS: ${{ secrets.MEDITRACKER_KEY_ALIAS }}
+          MEDITRACKER_KEY_PASSWORD: ${{ secrets.MEDITRACKER_KEY_PASSWORD }}
         run: |
+          : "${MEDITRACKER_KEYSTORE_BASE64:?Configure the four MEDITRACKER signing secrets before building a release}"
+          : "${MEDITRACKER_KEYSTORE_PASSWORD:?Configure MEDITRACKER_KEYSTORE_PASSWORD}"
+          : "${MEDITRACKER_KEY_ALIAS:?Configure MEDITRACKER_KEY_ALIAS}"
+          : "${MEDITRACKER_KEY_PASSWORD:?Configure MEDITRACKER_KEY_PASSWORD}"
+          printf '%s' "$MEDITRACKER_KEYSTORE_BASE64" | base64 --decode > android/app/meditracker-release.p12
           python3 - <<'PY'
           from pathlib import Path
-          p = Path("android/app/build.gradle")
-          s = p.read_text()
-          marker = "release {"
-          if marker not in s:
-              raise SystemExit("Release build type not found")
-          if "signingConfig signingConfigs.debug" not in s:
-              s = s.replace(marker, marker + "\n            signingConfig signingConfigs.debug", 1)
-          p.write_text(s)
+          import os
+          import re
+
+          path = Path("android/app/build.gradle")
+          source = path.read_text()
+          signing = """    signingConfigs {
+                  releaseKey {
+                      storeFile file("meditracker-release.p12")
+                      storeType "PKCS12"
+                      storePassword System.getenv("MEDITRACKER_KEYSTORE_PASSWORD")
+                      keyAlias System.getenv("MEDITRACKER_KEY_ALIAS")
+                      keyPassword System.getenv("MEDITRACKER_KEY_PASSWORD")
+                  }
+              }
+          """
+          if "releaseKey {" not in source:
+              source = source.replace("android {", "android {" + chr(10) + signing, 1)
+          if "signingConfig signingConfigs.releaseKey" not in source:
+              source = source.replace("        release {", "        release {" + chr(10) + "            signingConfig signingConfigs.releaseKey", 1)
+          if "signingConfig signingConfigs.releaseKey" not in source:
+              raise SystemExit("Could not configure release signing")
+          source = re.sub("versionCode *[0-9]+", "versionCode " + os.environ["ANDROID_VERSION_CODE"], source, count=1)
+          source = re.sub('versionName *"[^"]+"', 'versionName "' + os.environ["VERSION"] + '"', source, count=1)
+          path.write_text(source)
           PY
+      - name: Remove signing keystore
+        if: always()
+        run: rm -f android/app/meditracker-release.p12
       - name: Build release APK
         run: cd android && ./gradlew assembleRelease
       - name: Rename APK with version

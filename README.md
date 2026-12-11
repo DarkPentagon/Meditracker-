@@ -16,7 +16,7 @@ Family Medication Manager for Android. Offline-first records are stored locally 
 - Confirmed dose history and past unconfirmed doses are retained when a schedule changes or stops.
 - Cancel the matching pending reminder when a dose is confirmed.
 - Keep unconfirmed reminders pending; the app does not automatically label them missed.
-- Check the latest GitHub release in-app and open its versioned APK download. Android still requires a compatible signing key to replace the installed app.
+- Check the latest GitHub release in-app and open its versioned APK download. The next package uses a separate Android ID because the signing key for the old install is unavailable; it installs beside the old app and starts with a separate, empty local database. The old app and its data remain on the device.
 - No inventory tracking, cloud sync, or online account.
 
 ## Development
@@ -29,7 +29,7 @@ Run `npm install`, `npm run build`, `npx cap add android`, then `npm run android
 - Android may defer reminders due to battery restrictions, notification permissions, device reboot, or manufacturer-specific power management. Test on target Android devices before relying on reminders.
 - A recorded **Skipped** dose is a user-entered record, not a recommendation. Meditracker does not calculate doses, advise on missed doses, or determine whether a medicine should be taken.
 - The app does not automatically mark overdue or unconfirmed reminders as missed.
-- The current Android CI artifact uses debug-key signing for testing and is not a Play Store production-signed release.
+- Release APKs use a persistent private signing key supplied through GitHub Actions secrets. Do not change or lose that key: Android requires the same key for future in-place updates. The new package ID is separate from the legacy installation, so its local database is separate; there is no automatic migration of old records.
 
 
 ### App access
@@ -38,3 +38,8 @@ Meditracker does not require an account, PIN, password, biometric login, or app 
 
 ### Family summaries
 The dashboard can be filtered by family member and shows a 30-day confirmed-dose summary. The displayed percentage is taken divided by taken plus skipped records; pending or unconfirmed doses are excluded and it should not be interpreted as a clinical adherence assessment.
+
+### Android install and release signing
+The legacy Android package cannot be updated in place because its original signing key is unavailable. The replacement build uses package ID `com.darkpentagon.meditracker.v2`, so it can install alongside the legacy app without deleting its data. The replacement has its own empty SQLite database; records are not copied automatically.
+
+Release builds require these GitHub Actions secrets: `MEDITRACKER_KEYSTORE_BASE64`, `MEDITRACKER_KEYSTORE_PASSWORD`, `MEDITRACKER_KEY_ALIAS`, and `MEDITRACKER_KEY_PASSWORD`. Use the same private keystore for every release of this package and keep a secure backup. If the key is lost or changed, Android will reject future in-place updates. Release jobs will stop with a clear error until the secrets are configured.
