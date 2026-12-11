@@ -31,7 +31,7 @@
 - [x] Explicit Taken and Skipped actions saved to dose history.
 - [x] Show pending and overdue doses without automatically marking them missed.
 - [x] Cancel a dose reminder after a caregiver records an outcome.
-- [ ] Caregiver attribution, correction history, and transparent adherence calculations.
+- [ ] Dose record correction history and date-range export. Caregiver attribution is not planned.
 
 ## Milestone 5 — Dashboard and family overview
 - [x] At-a-glance summary for pending, overdue, due-today, and taken-today doses.
