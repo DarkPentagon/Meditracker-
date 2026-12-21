@@ -1,5 +1,6 @@
 import {getDatabase} from './db';
 import type {DoseOutcome} from './types';
+import {recordDoseOutcomeWithDatabase} from './doseOutcomeService';
 export interface DoseHistoryItem{id:string;scheduled_dose_id:string;outcome:DoseOutcome;recorded_at:string;actual_taken_at:string|null;reason:string|null;due_at:string;medicine_name:string;medicine_strength:string|null;member_name:string;family_member_id:string;prescribed_dose:string;correction_count:number;correction_history:string|null}
 export interface DoseCorrection{id:string;dose_log_id:string;scheduled_dose_id:string;previous_outcome:DoseOutcome;corrected_outcome:DoseOutcome;previous_actual_taken_at:string|null;previous_reason:string|null;correction_reason:string;corrected_at:string}
 export interface MemberDoseSummary{family_member_id:string;member_name:string;taken_count:number;skipped_count:number;confirmed_count:number;confirmed_share:number|null}
@@ -10,16 +11,8 @@ function dateStart(date:string):string{if(!/^\d{4}-\d{2}-\d{2}$/.test(date))thro
 function dateAfter(date:string):string{if(!/^\d{4}-\d{2}-\d{2}$/.test(date))throw new Error('Choose valid date filters.');const [y,m,d]=date.split('-').map(Number);return dateStart(new Date(Date.UTC(y,m-1,d+1)).toISOString().slice(0,10))}
 function rangeParams(memberId:string|undefined,fromDate:string|undefined,toDate:string|undefined){if(fromDate&&toDate&&toDate<fromDate)throw new Error('End date must be on or after the start date.');const from=fromDate?dateStart(fromDate):null,to=toDate?dateAfter(toDate):null;return [memberId??null,memberId??null,from,from,to,to]}
 export async function recordDoseOutcome(doseId:string,outcome:Exclude<DoseOutcome,'missed'>,reason?:string):Promise<void>{
- const db=await getDatabase();const now=new Date().toISOString();await db.execute('BEGIN TRANSACTION;');
- try{
-  // Read and write under one transaction so repeated notification taps cannot create duplicate logs.
-  const existing=await db.query('SELECT id,status FROM scheduled_doses WHERE id=? LIMIT 1;',[doseId]);const dose=(existing.values??[])[0] as {id:string;status:string}|undefined;
-  if(!dose)throw new Error('This scheduled dose could not be found.');
-  if(dose.status!=='pending')throw new Error('This dose already has a recorded outcome.');
-  await db.run('INSERT INTO dose_logs(id,scheduled_dose_id,outcome,recorded_at,actual_taken_at,reason,created_at) VALUES(?,?,?,?,?,?,?);',[makeId(),doseId,outcome,now,outcome==='taken'?now:null,reason?.trim()||null,now]);
-  await db.run("UPDATE scheduled_doses SET status=?,updated_at=? WHERE id=? AND status='pending';",[outcome,now,doseId]);
-  await db.execute('COMMIT;');
- }catch(error){await db.execute('ROLLBACK;').catch(()=>undefined);throw error}
+ const db=await getDatabase();
+ await recordDoseOutcomeWithDatabase(db,doseId,outcome,reason,new Date().toISOString(),makeId);
 }
 export async function correctDoseOutcome(doseId:string,outcome:DoseOutcome,correctionReason:string):Promise<void>{
  const reason=correctionReason.trim();if(!reason)throw new Error('Enter a reason for correcting this dose record.');
