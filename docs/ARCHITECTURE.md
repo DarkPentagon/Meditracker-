@@ -48,3 +48,7 @@
 ## Android identity
 
 Initial proposed application ID: `com.darkpentagon.meditracker`. Confirm before the first published APK because changing it later creates a separate Android app identity.
+
+
+## Maintainable source organization
+Keep App.tsx as composition only. Use components/layout for shared shell, components/dashboard for dashboard widgets, features/{family,medicines,reminders,calendar,reports,backup,settings} for domain screens and hooks, services for workflows, database/repositories for SQL, database/migrations for ordered schema changes, and notifications for Android integration. See IMPLEMENTATION.md.
