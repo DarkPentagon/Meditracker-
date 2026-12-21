@@ -39,7 +39,9 @@
 - [x] Multiple reminder times per schedule, with validation and stable dose identity.
 - [x] Custom interval recurrence (every 1–365 days) anchored to the schedule start date and bounded by the optional end date.
 - [x] Month calendar view for scheduled and recorded doses, with selected-day details and Asia/Manila date-range queries.
-- [ ] Notification action handling for Taken, Skip, and Snooze; actions must be idempotent.
+- [x] Register notification action buttons for Taken, Skip, and Snooze; handlers re-check pending dose state before acting.
+- [x] Record Taken/Skip outcomes transactionally to prevent duplicate dose logs from repeated taps.
+- [ ] Physical Android validation of notification buttons, including background and cold-start action delivery.
 - [ ] Configurable reminder sound and vibration using supported Android notification channels.
 - [ ] Reconcile pending notifications after app launch, Android reboot, time changes, and timezone changes.
 - [ ] Deterministic notification IDs and duplicate prevention across repeated syncs.
