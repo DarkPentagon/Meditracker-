@@ -8,6 +8,28 @@ import {MedicationCalendar} from './features/calendar/MedicationCalendar';
 export default function App(){const [tab,setTab]=useState<Tab>('schedule'),[people,setPeople]=useState<FamilyMember[]>([]),[meds,setMeds]=useState<Medicine[]>([]),[assigned,setAssigned]=useState<MemberMedication[]>([]),[doses,setDoses]=useState<UpcomingDose[]>([]),[schedules,setSchedules]=useState<MedicationSchedule[]>([]),[editingSchedule,setEditingSchedule]=useState<MedicationSchedule|null>(null),[history,setHistory]=useState<DoseHistoryItem[]>([]),[filteredHistory,setFilteredHistory]=useState<DoseHistoryItem[]>([]),[fromDate,setFromDate]=useState(''),[toDate,setToDate]=useState(''),[summaries,setSummaries]=useState<MemberDoseSummary[]>([]),[selectedMember,setSelectedMember]=useState('all'),[archived,setArchived]=useState(false),[error,setError]=useState(''),[notice,setNotice]=useState(''),[loading,setLoading]=useState(true),[permission,setPermission]=useState('Not checked'),[correctingDose,setCorrectingDose]=useState<string|null>(null);
 async function refresh(){setLoading(true);setError('');try{const since=new Date(Date.now()-30*24*60*60*1000).toISOString();const [p,m,a,d,sc,h,hf,s]=await Promise.all([listFamilyMembers(archived),listMedicines(archived),listMemberMedications(),listPendingDoses(),listSchedules(),listDoseHistory(250),listDoseHistory(1000,selectedMember==='all'?undefined:selectedMember,fromDate||undefined,toDate||undefined),listMemberDoseSummaries(since)]);setPeople(p);setMeds(m);setAssigned(a);setDoses(d);setSchedules(sc);setHistory(h);setFilteredHistory(hf);setSummaries(s);await syncMedicationReminders()}catch(e){setError(e instanceof Error?e.message:'Unable to load local records.')}finally{setLoading(false)}}
 useEffect(()=>{void refresh()},[archived,selectedMember,fromDate,toDate]);
+useEffect(()=>{
+ let active=true;
+ let lastSync=0;
+ const reconcile=()=>{
+  if(!active||document.visibilityState!=='visible')return;
+  const now=Date.now();
+  if(now-lastSync<5000)return;
+  lastSync=now;
+  void syncMedicationReminders().then(()=>{if(active)void refresh()}).catch(error=>{
+   if(active)setError(error instanceof Error?error.message:'Could not refresh medication reminders.');
+  });
+ };
+ document.addEventListener('visibilitychange',reconcile);
+ window.addEventListener('focus',reconcile);
+ window.addEventListener('pageshow',reconcile);
+ return()=>{
+  active=false;
+  document.removeEventListener('visibilitychange',reconcile);
+  window.removeEventListener('focus',reconcile);
+  window.removeEventListener('pageshow',reconcile);
+ };
+},[]);
 useEffect(()=>{let cleanup:(()=>void)|undefined;let mounted=true;void registerMedicationNotificationActions(message=>{if(!mounted)return;setNotice(message);void refresh()},message=>{if(mounted)setError(message)}).then(remove=>{if(mounted)cleanup=remove;else remove()}).catch(e=>{if(mounted)setError(e instanceof Error?e.message:'Could not initialize notification actions.')});return()=>{mounted=false;cleanup?.()}},[]);
 async function save(fn:()=>Promise<unknown>,msg:string){setError('');setNotice('');try{await fn();setNotice(msg);await refresh()}catch(e){setError(e instanceof Error?e.message:'Save failed.')}}
 async function enableNotifications(){try{const granted=await requestReminderPermission();setPermission(granted?'Allowed':'Not allowed');if(granted){await syncMedicationReminders();setNotice('Medication reminders are enabled on this device.')}else setError('Notification permission was not granted. Enable it in Android settings to receive reminders.')}catch(e){setError(e instanceof Error?e.message:'Could not request notification permission.')}}
