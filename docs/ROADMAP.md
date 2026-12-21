@@ -40,6 +40,7 @@
 - [x] Custom interval recurrence (every 1–365 days) anchored to the schedule start date and bounded by the optional end date.
 - [x] Month calendar view for scheduled and recorded doses, with selected-day details and Asia/Manila date-range queries.
 - [x] Register notification action buttons for Taken, Skip, and Snooze; handlers re-check pending dose state before acting.
+- [x] Extract notification action dispatch into a testable service; cover stale actions, repeated taps, Taken/Skip persistence and cancellation, and Snooze without outcome recording.
 - [x] Record Taken/Skip outcomes transactionally to prevent duplicate dose logs from repeated taps.
 - [ ] Physical Android validation of notification buttons, including background and cold-start action delivery.
 - [ ] Configurable reminder sound and vibration using supported Android notification channels. Requires a tracked Android project and packaged sound resources; channel behavior must be validated on-device.
