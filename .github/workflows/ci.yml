@@ -116,13 +116,3 @@ jobs:
           echo "Download the standalone APK (not a ZIP): [Meditracker-${VERSION}.apk](https://github.com/${GITHUB_REPOSITORY}/releases/download/${VERSION}/Meditracker-${VERSION}.apk)" >> "$GITHUB_STEP_SUMMARY"
           echo "" >> "$GITHUB_STEP_SUMMARY"
           echo "Note: GitHub Actions artifact downloads are packaged as ZIP files. Use the GitHub Release asset link above to download the APK directly." >> "$GITHUB_STEP_SUMMARY"
-      - name: Publish GitHub Release with APK
-        if: github.ref_type == 'tag' || github.ref == 'refs/heads/main'
-        uses: softprops/action-gh-release@v3
-        with:
-          name: Meditracker ${{ github.ref_type == 'tag' && github.ref_name || format('v1.0.{0}', github.run_number) }}
-          tag_name: ${{ github.ref_type == 'tag' && github.ref_name || format('v1.0.{0}', github.run_number) }}
-          target_commitish: main
-          generate_release_notes: true
-          files: Meditracker-*.apk
-          fail_on_unmatched_files: true
