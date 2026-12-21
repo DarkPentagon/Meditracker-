@@ -42,10 +42,11 @@
 - [x] Register notification action buttons for Taken, Skip, and Snooze; handlers re-check pending dose state before acting.
 - [x] Record Taken/Skip outcomes transactionally to prevent duplicate dose logs from repeated taps.
 - [ ] Physical Android validation of notification buttons, including background and cold-start action delivery.
-- [ ] Configurable reminder sound and vibration using supported Android notification channels.
+- [ ] Configurable reminder sound and vibration using supported Android notification channels. Requires a tracked Android project and packaged sound resources; channel behavior must be validated on-device.
 - [x] Reconcile pending notifications when the app launches or returns to the foreground (visibility, focus, and page-show events).
 - [ ] Native Android reboot receiver and time/timezone-change recovery; requires a tracked Android project and physical-device validation.
-- [ ] Deterministic notification IDs and duplicate prevention across repeated syncs.
+- [x] Deterministic IDs for scheduled reminders and snoozed reminders; repeated snooze uses the same notification slot for that dose.
+- [ ] Automated collision/duplicate tests for generated notification IDs and repeated action delivery.
 - [ ] Schedule-edit migration/regeneration tests proving confirmed logs and corrections remain unchanged.
 - [ ] Physical-device tests for Android notification permission denial, exact-alarm behavior, Doze/battery restrictions, reboot, and app upgrade.
 
