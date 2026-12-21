@@ -3,7 +3,7 @@ import {LocalNotifications} from '@capacitor/local-notifications';
 import {ensureUpcomingDoses,listUpcomingDoses,setDoseNotificationId,type UpcomingDose} from '../database/scheduleRepository';
 
 const DOSE_ACTION_TYPE_ID='meditracker-dose-actions';
-function makeNotificationId():number{return Math.floor(Math.random()*2000000000)+1}
+function stableNotificationId(value:string):number{let hash=2166136261;for(let i=0;i<value.length;i++){hash^=value.charCodeAt(i);hash=Math.imul(hash,16777619)}return (hash>>>0)%2000000000+1}
 
 export async function requestReminderPermission():Promise<boolean>{
   if(!Capacitor.isNativePlatform())throw new Error('Notifications are available in the installed Android app, not browser preview.');
@@ -41,7 +41,7 @@ export async function snoozeReminder(dose:UpcomingDose,minutes=5):Promise<void>{
   const permission=await LocalNotifications.checkPermissions();
   if(permission.display!=='granted')throw new Error('Allow notifications to use snooze.');
   await cancelDoseReminder(dose.notification_id);
-  const id=makeNotificationId();
+  const id=stableNotificationId('meditracker-snooze|'+dose.id);
   await LocalNotifications.schedule({notifications:[{id,title:'Medication reminder · Snoozed',body:`${dose.member_name}: ${dose.medicine_name}${dose.medicine_strength?' '+dose.medicine_strength:''}`,schedule:{at:new Date(Date.now()+minutes*60*1000)},actionTypeId:DOSE_ACTION_TYPE_ID,extra:{doseId:dose.id,snoozed:true}}]});
   await setDoseNotificationId(dose.id,id);
 }
