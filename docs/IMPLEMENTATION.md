@@ -59,5 +59,6 @@ New screens, features, business rules, and native integrations must live in focu
 - Added shared Manila date formatting helpers.
 - Family and medicine management screens are extracted into dedicated feature modules.
 - Legacy SQLite connection remains configured as no-encryption. Do not treat this checkpoint as safe for real health data.
+- Reminder synchronization now runs on app launch and when the web runtime returns to the foreground (visibility, focus, and page-show events). This is not a substitute for a native Android boot/time-change receiver.
 - Existing notification implementation has not yet been verified through reboot, time-change, exact-alarm, or battery-restriction device tests.
 - Advanced features are not implemented until UI, repository/service behavior, migrations and automated/device tests are present.
