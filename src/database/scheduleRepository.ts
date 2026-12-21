@@ -19,7 +19,7 @@ export async function updateSchedule(scheduleId:string,v:Omit<CreateScheduleInpu
  const current=await db.query('SELECT member_medication_id FROM medication_schedules WHERE id=? AND is_active=1 AND archived_at IS NULL LIMIT 1;',[scheduleId]);
  const row=(current.values??[])[0] as {member_medication_id:string}|undefined;
  if(!row)throw Error('This schedule is no longer active.');
- validateSchedule({...v,memberMedicationId:row.member_medication_id});
+ validateSchedule(v);
  const now=new Date().toISOString();
  await db.execute('BEGIN TRANSACTION;');
  try{
