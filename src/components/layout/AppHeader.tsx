@@ -1,0 +1,1 @@
+export function AppHeader(){return <header className="topbar"><div className="brand-mark" aria-hidden="true">✚</div><div><strong>Meditracker</strong><span>Family Medication Manager</span></div><span className="offline-pill">● On-device records</span></header>}
