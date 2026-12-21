@@ -27,7 +27,6 @@ export async function updateSchedule(scheduleId:string,v:Omit<CreateScheduleInpu
   const saved=(await listSchedules()).find(x=>x.id===scheduleId);
   if(!saved)throw Error('Schedule updated but could not be reloaded.');
   return saved;
- }catch(error){await db.execute('ROLLBACK;').catch(()=>undefined);throw error}
 }
 export async function cancelSchedule(scheduleId:string):Promise<number>{
  const db=await getDatabase();
