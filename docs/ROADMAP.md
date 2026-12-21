@@ -4,6 +4,11 @@
 - [x] Extract reusable application header and navigation components.
 - [x] Add shared Asia/Manila date formatting utilities.
 - [x] Add implementation guide and approved 2.0 specification.
+- [x] Extract family management into a dedicated feature module.
+- [x] Add family profile editing while preserving stable record IDs.
+- [x] Extract medicine library into a dedicated feature module.
+- [x] Add medicine search across name, generic/brand, strength, form, route and notes.
+- [x] Add medicine editing while preserving existing assignments and history.
 - [ ] Move remaining screens and forms out of App.tsx into feature modules.
 - [ ] Introduce ordered, transactional schema migration runner and automated tests.
 
