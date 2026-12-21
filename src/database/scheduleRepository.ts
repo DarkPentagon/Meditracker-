@@ -4,7 +4,7 @@ export interface CreateScheduleInput{memberMedicationId:string;recurrence:Schedu
 export interface MedicationSchedule{id:string;member_medication_id:string;recurrence_type:ScheduleRecurrence;weekdays_json:string|null;times_json:string;start_date:string;end_date:string|null;snooze_minutes:number;is_active:0|1;medicine_name?:string;medicine_strength?:string|null;member_name?:string;prescribed_dose?:string}
 export interface UpcomingDose{id:string;schedule_id:string;member_medication_id:string;due_at:string;status:'pending'|'taken'|'skipped'|'missed';notification_id:number|null;medicine_name:string;medicine_strength:string|null;member_name:string;prescribed_dose:string;snooze_minutes:number}
 const id=()=>typeof crypto!=='undefined'&&'randomUUID'in crypto?crypto.randomUUID():'schedule-'+Date.now()+'-'+Math.random().toString(36).slice(2);
-function stableNumber(value:string):number{let hash=2166136261;for(let i=0;i<value.length;i++){hash^=value.charCodeAt(i);hash=Math.imul(hash,16777619)}return (hash>>>0)%2000000000+1}
+function notificationId():number{return stableNumber('snooze|'+Date.now()+'|'+Math.random())}\nfunction stableNumber(value:string):number{let hash=2166136261;for(let i=0;i<value.length;i++){hash^=value.charCodeAt(i);hash=Math.imul(hash,16777619)}return (hash>>>0)%2000000000+1}
 function scheduleTimes(v:CreateScheduleInput):string[]{const values=v.times?.length?v.times:(v.time?[v.time]:[]);return [...new Set(values.map(x=>x.trim()))].sort()}
 const manilaDate=()=>new Date(Date.now()+8*60*60*1000).toISOString().slice(0,10);
 function dueDate(date:string,time:string):Date{const [y,m,d]=date.split('-').map(Number),[hh,mm]=time.split(':').map(Number);return new Date(Date.UTC(y,m-1,d,hh-8,mm,0,0))}
@@ -22,7 +22,7 @@ export async function updateSchedule(scheduleId:string,v:Omit<CreateScheduleInpu
  const now=new Date().toISOString();
  await db.execute('BEGIN TRANSACTION;');
  try{
-  await db.run('UPDATE medication_schedules SET recurrence_type=?,weekdays_json=?,times_json=?,start_date=?,end_date=?,snooze_minutes=?,updated_at=? WHERE id=? AND is_active=1;',[v.recurrence,v.weekdays?.length?JSON.stringify([...new Set(v.weekdays)].sort()):null,JSON.stringify([v.time]),v.startDate,v.endDate||null,v.snoozeMinutes??5,now,scheduleId]);
+  await db.run('UPDATE medication_schedules SET recurrence_type=?,weekdays_json=?,times_json=?,start_date=?,end_date=?,snooze_minutes=?,updated_at=? WHERE id=? AND is_active=1;',[v.recurrence,v.weekdays?.length?JSON.stringify([...new Set(v.weekdays)].sort()):null,JSON.stringify(scheduleTimes(v)),v.startDate,v.endDate||null,v.snoozeMinutes??5,now,scheduleId]);
   const removed=await db.query("SELECT COUNT(*) AS count FROM scheduled_doses WHERE schedule_id=? AND status='pending' AND due_at>?;",[scheduleId,now]);
   const count=Number((removed.values?.[0] as {count?:number}|undefined)?.count??0);
   await db.run("DELETE FROM scheduled_doses WHERE schedule_id=? AND status='pending' AND due_at>?;",[scheduleId,now]);
