@@ -46,7 +46,7 @@
 - [x] Reconcile pending notifications when the app launches or returns to the foreground (visibility, focus, and page-show events).
 - [ ] Native Android reboot receiver and time/timezone-change recovery; requires a tracked Android project and physical-device validation.
 - [x] Deterministic IDs for scheduled reminders and snoozed reminders; repeated snooze uses the same notification slot for that dose.
-- [x] Unit tests for deterministic notification IDs, reminder-time normalization/validation, and custom recurrence date calculations.\n- [ ] Database integration tests for duplicate dose outcomes, repeated notification delivery, and schedule-edit history preservation.
+- [x] Unit tests for deterministic notification IDs, reminder-time normalization/validation, and custom recurrence date calculations.\n- [x] Transaction-service tests for Taken/Skipped recording, duplicate outcome rejection, unknown doses, and rollback after failed inserts.\n- [ ] Native SQLite integration tests for concurrent duplicate taps, repeated notification delivery, and schedule-edit history preservation.
 - [ ] Schedule-edit migration/regeneration tests proving confirmed logs and corrections remain unchanged.
 - [ ] Physical-device tests for Android notification permission denial, exact-alarm behavior, Doze/battery restrictions, reboot, and app upgrade.
 
