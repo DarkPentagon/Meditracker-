@@ -5,8 +5,8 @@ const dateKey=(value:Date|string)=>new Intl.DateTimeFormat('en-CA',{timeZone:'As
 export function DashboardOverview({people,visibleDoses,takenTodayCount,selectedMember,onMemberChange,onNavigate}:Props){
  const today=dateKey(new Date());
  const dueToday=visibleDoses.filter(d=>dateKey(d.due_at)===today);
- const pastDue=dueToday.filter(d=>new Date(d.due_at).getTime()<Date.now());
- const upcoming=dueToday.filter(d=>new Date(d.due_at).getTime()>=Date.now()).sort((a,b)=>new Date(a.due_at).getTime()-new Date(b.due_at).getTime());
+ const pastDue=visibleDoses.filter(d=>new Date(d.due_at).getTime()<Date.now());
+ const upcoming=visibleDoses.filter(d=>new Date(d.due_at).getTime()>=Date.now()).sort((a,b)=>new Date(a.due_at).getTime()-new Date(b.due_at).getTime());
  const activePeople=people.filter(p=>!p.archived_at);
  const next=upcoming[0]??pastDue[0];
  const total=dueToday.length+takenTodayCount;
