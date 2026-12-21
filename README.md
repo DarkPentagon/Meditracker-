@@ -1,5 +1,9 @@
 # Meditracker
 
+Meditracker 2.0 development is underway on `feature/meditracker-2.0`. See `docs/MEDITRACKER_2.0_SPEC.md` and `docs/IMPLEMENTATION.md` for the approved scope and architecture.
+
+**Maintainability rule:** keep `src/App.tsx` as the root composition layer. Put new screens in feature modules, reusable UI in components, business workflows in services, SQL in repositories, and schema changes in versioned migrations. Do not grow a monolithic App.tsx.
+
 Family Medication Manager for Android. Offline-first records are stored locally in SQLite; there is no online database or cloud backend.
 
 ## Current features

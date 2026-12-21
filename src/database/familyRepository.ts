@@ -4,3 +4,10 @@ export async function listFamilyMembers(includeArchived=false):Promise<FamilyMem
 export async function createFamilyMember(v:CreateFamilyMemberInput):Promise<FamilyMember>{const name=v.displayName.trim();if(!name)throw Error('A family member name is required.');const db=await getDatabase(),id=makeId(),now=new Date().toISOString();await db.run('INSERT INTO family_members(id,display_name,date_of_birth,relationship,phone,emergency_contact_name,emergency_contact_phone,notes,is_active,created_at,updated_at) VALUES(?,?,?,?,?,?,?,?,1,?,?);',[id,name,v.dateOfBirth||null,v.relationship?.trim()||null,v.phone?.trim()||null,v.emergencyContactName?.trim()||null,v.emergencyContactPhone?.trim()||null,v.notes?.trim()||null,now,now]);const r=await db.query('SELECT * FROM family_members WHERE id=?;',[id]);const member=(r.values??[])[0] as unknown as FamilyMember|undefined;if(!member)throw Error('Saved profile could not be loaded.');return member}
 export async function archiveFamilyMember(id:string):Promise<void>{const db=await getDatabase(),now=new Date().toISOString();await db.run('UPDATE family_members SET is_active=0,archived_at=?,updated_at=? WHERE id=?;',[now,now,id])}
 export async function restoreFamilyMember(id:string):Promise<void>{const db=await getDatabase();await db.run('UPDATE family_members SET is_active=1,archived_at=NULL,updated_at=? WHERE id=?;',[new Date().toISOString(),id])}
+export async function updateFamilyMember(id:string,v:CreateFamilyMemberInput):Promise<FamilyMember>{
+ const name=v.displayName.trim();if(!name)throw Error('A family member name is required.');
+ const db=await getDatabase(),now=new Date().toISOString();
+ await db.run('UPDATE family_members SET display_name=?,date_of_birth=?,relationship=?,phone=?,notes=?,updated_at=? WHERE id=? AND archived_at IS NULL;',[name,v.dateOfBirth||null,v.relationship?.trim()||null,v.phone?.trim()||null,v.notes?.trim()||null,now,id]);
+ const r=await db.query('SELECT * FROM family_members WHERE id=?;',[id]);const member=(r.values??[])[0] as unknown as FamilyMember|undefined;
+ if(!member)throw Error('Family profile was not found or is archived.');return member;
+}

@@ -18,3 +18,14 @@
 .tabs{padding:5px;border:1px solid #e6eee8;border-radius:14px;background:#f0f5f1}.tabs button{padding:10px 14px}.tabs button.active{box-shadow:0 4px 10px rgba(8,130,103,.16)}
 @media(max-width:740px){.hero{min-height:220px;padding:26px 24px}.hero-art{right:-54px;opacity:.35}.hero-copy{max-width:100%}.summary-heading{gap:14px}.date-chip{align-self:flex-start}.dashboard-toolbar{align-items:flex-start;flex-direction:column}.dashboard-shortcuts>span{width:100%;margin-bottom:2px}.summary-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:420px){.hero{padding:23px 19px}.hero-art{right:-90px;opacity:.22}.hero-actions{align-items:stretch;flex-direction:column}.hero-action{justify-content:space-between}.dashboard-summary{padding:17px}.summary-card{min-height:120px;padding:13px}.summary-card strong{font-size:27px}.date-chip{font-size:10px}}
+
+/* Meditracker 2.0 foundation: compact workspace-first home and reusable navigation. */
+.hero{display:none}
+.app-shell{padding-bottom:calc(88px + env(safe-area-inset-bottom))}
+.tabs{position:fixed;z-index:30;left:50%;bottom:calc(10px + env(safe-area-inset-bottom));transform:translateX(-50%);width:min(680px,calc(100% - 24px));display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:4px;margin:0;padding:7px;border:1px solid #dce9e0;border-radius:18px;background:rgba(255,255,255,.96);box-shadow:0 8px 30px rgba(24,70,48,.16);backdrop-filter:blur(16px)}
+.tabs button{min-width:0;padding:10px 4px;border-radius:12px;font-size:10px;white-space:normal;line-height:1.2}
+.dashboard-summary{margin-top:4px}
+@media(min-width:900px){.app-shell{padding-bottom:28px}.tabs{position:static;transform:none;width:100%;display:flex;justify-content:flex-start;box-shadow:none;backdrop-filter:none;margin:22px 0}.tabs button{padding:11px 15px;font-size:12px}}
+
+.search-field{display:grid;gap:6px;margin:12px 0;color:#52675e;font-size:11px;font-weight:700}
+.search-field input{width:100%;min-width:0;padding:10px 12px;border:1px solid #dfe9e2;border-radius:10px;background:#fbfdfb;color:#203d34;font:inherit;font-size:12px}
