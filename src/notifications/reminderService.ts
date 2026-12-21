@@ -22,10 +22,11 @@ export async function syncMedicationReminders():Promise<void>{
   await ensureUpcomingDoses();
   const permission=await LocalNotifications.checkPermissions();
   if(permission.display!=='granted')return;
+  await LocalNotifications.registerActionTypes({types:[{id:DOSE_ACTION_TYPE_ID,actions:[{id:'taken',title:'Taken'},{id:'skip',title:'Skip'},{id:'snooze',title:'Snooze 5 min'}]}]});
   const doses=await listUpcomingDoses(450);
   const pending=await LocalNotifications.getPending();
   const desired=new Set(doses.map(d=>d.notification_id).filter((id):id is number=>Boolean(id)));const stale=pending.notifications.filter(n=>typeof n.extra?.doseId==='string'&&!desired.has(n.id));if(stale.length)await LocalNotifications.cancel({notifications:stale.map(n=>({id:n.id}))});const existing=new Set(pending.notifications.filter(n=>desired.has(n.id)).map(n=>n.id));
-  const notifications=[] as {id:number;title:string;body:string;schedule:{at:Date};extra:{doseId:string}}[];
+  const notifications=[] as {id:number;title:string;body:string;schedule:{at:Date};actionTypeId:string;extra:{doseId:string}}[];
   for(const dose of doses){
     if(!dose.notification_id||existing.has(dose.notification_id))continue;
     const at=new Date(dose.due_at);
