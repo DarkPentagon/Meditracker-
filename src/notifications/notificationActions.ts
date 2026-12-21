@@ -3,6 +3,7 @@ import {LocalNotifications} from '@capacitor/local-notifications';
 import {listPendingDoses} from '../database/scheduleRepository';
 import {recordDoseOutcome} from '../database/doseRepository';
 import {cancelDoseReminder,snoozeReminder} from './reminderService';
+import {handleMedicationNotificationAction,type MedicationNotificationAction} from './notificationActionService';
 
 const ACTION_TYPE_ID='meditracker-dose-actions';
 const ACTIONS=[{id:'taken',title:'Taken'},{id:'skip',title:'Skip'},{id:'snooze',title:'Snooze 5 min'}];
@@ -21,18 +22,14 @@ export async function registerMedicationNotificationActions(
     if(typeof doseId!=='string')return;
     if(!['taken','skip','snooze'].includes(event.actionId))return;
     try{
-      // Re-read the local database for every tap. Stale notifications are harmless.
-      const pending=await listPendingDoses(1000);
-      const dose=pending.find(item=>item.id===doseId);
-      if(!dose){onHandled('That reminder was already handled or is no longer pending.');return;}
-      if(event.actionId==='snooze'){
-        await snoozeReminder(dose,5);
-        onHandled('Reminder snoozed for 5 minutes. No dose outcome was recorded.');
-        return;
-      }
-      await recordDoseOutcome(dose.id,event.actionId==='taken'?'taken':'skipped');
-      await cancelDoseReminder(dose.notification_id);
-      onHandled(event.actionId==='taken'?'Dose recorded as taken.':'Dose recorded as skipped.');
+      const action=event.actionId as MedicationNotificationAction;
+      const result=await handleMedicationNotificationAction(action,doseId,{
+        findPendingDose:async id=>(await listPendingDoses(1000)).find(item=>item.id===id)??null,
+        snooze:async dose=>snoozeReminder(dose,5),
+        recordOutcome:recordDoseOutcome,
+        cancelReminder:dose=>cancelDoseReminder(dose.notification_id),
+      });
+      onHandled(result.message);
     }catch(error){
       onError(error instanceof Error?error.message:'Could not process the notification action.');
     }
