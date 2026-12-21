@@ -1,5 +1,13 @@
 # Development Roadmap
 
+## Meditracker 2.0 architecture foundation
+- [x] Extract reusable application header and navigation components.
+- [x] Add shared Asia/Manila date formatting utilities.
+- [x] Add implementation guide and approved 2.0 specification.
+- [ ] Move remaining screens and forms out of App.tsx into feature modules.
+- [ ] Introduce ordered, transactional schema migration runner and automated tests.
+
+
 ## Milestone 0 — Repository foundation
 - [x] React/TypeScript/Vite and Capacitor scaffold.
 - [x] CI workflow.
