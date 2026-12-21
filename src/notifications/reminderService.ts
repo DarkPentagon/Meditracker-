@@ -2,6 +2,7 @@ import {Capacitor} from '@capacitor/core';
 import {LocalNotifications} from '@capacitor/local-notifications';
 import {ensureUpcomingDoses,listUpcomingDoses,setDoseNotificationId,type UpcomingDose} from '../database/scheduleRepository';
 
+const DOSE_ACTION_TYPE_ID='meditracker-dose-actions';
 function makeNotificationId():number{return Math.floor(Math.random()*2000000000)+1}
 
 export async function requestReminderPermission():Promise<boolean>{
@@ -29,7 +30,7 @@ export async function syncMedicationReminders():Promise<void>{
     if(!dose.notification_id||existing.has(dose.notification_id))continue;
     const at=new Date(dose.due_at);
     if(at.getTime()<=Date.now())continue;
-    notifications.push({id:dose.notification_id,title:'Medication reminder',body:`${dose.member_name}: ${dose.medicine_name}${dose.medicine_strength?' '+dose.medicine_strength:''} · ${dose.prescribed_dose}`,schedule:{at},extra:{doseId:dose.id}});
+    notifications.push({id:dose.notification_id,title:'Medication reminder',body:`${dose.member_name}: ${dose.medicine_name}${dose.medicine_strength?' '+dose.medicine_strength:''} · ${dose.prescribed_dose}`,schedule:{at},actionTypeId:DOSE_ACTION_TYPE_ID,extra:{doseId:dose.id}});
   }
   if(notifications.length)await LocalNotifications.schedule({notifications});
 }
@@ -40,6 +41,6 @@ export async function snoozeReminder(dose:UpcomingDose,minutes=5):Promise<void>{
   if(permission.display!=='granted')throw new Error('Allow notifications to use snooze.');
   await cancelDoseReminder(dose.notification_id);
   const id=makeNotificationId();
-  await LocalNotifications.schedule({notifications:[{id,title:'Medication reminder · Snoozed',body:`${dose.member_name}: ${dose.medicine_name}${dose.medicine_strength?' '+dose.medicine_strength:''}`,schedule:{at:new Date(Date.now()+minutes*60*1000)},extra:{doseId:dose.id,snoozed:true}}]});
+  await LocalNotifications.schedule({notifications:[{id,title:'Medication reminder · Snoozed',body:`${dose.member_name}: ${dose.medicine_name}${dose.medicine_strength?' '+dose.medicine_strength:''}`,schedule:{at:new Date(Date.now()+minutes*60*1000)},actionTypeId:DOSE_ACTION_TYPE_ID,extra:{doseId:dose.id,snoozed:true}}]});
   await setDoseNotificationId(dose.id,id);
 }
