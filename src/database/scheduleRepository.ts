@@ -1,5 +1,6 @@
 import {getDatabase} from './db';
 import {scheduleTimes,validateSchedule,isCustomRecurrenceDue} from './scheduleLogic';
+import {applyScheduleEditWithDatabase} from './scheduleEditService';
 export type ScheduleRecurrence='daily'|'weekly'|'custom'|'once';
 export interface CreateScheduleInput{memberMedicationId:string;recurrence:ScheduleRecurrence;startDate:string;times?:string[];time?:string;weekdays?:number[];endDate?:string;intervalDays?:number;snoozeMinutes?:number}
 export interface MedicationSchedule{id:string;member_medication_id:string;recurrence_type:ScheduleRecurrence;weekdays_json:string|null;times_json:string;start_date:string;end_date:string|null;snooze_minutes:number;interval_value:number;is_active:0|1;medicine_name?:string;medicine_strength?:string|null;member_name?:string;prescribed_dose?:string}
@@ -21,14 +22,7 @@ export async function updateSchedule(scheduleId:string,v:Omit<CreateScheduleInpu
  if(!row)throw Error('This schedule is no longer active.');
  validateSchedule(v);
  const now=new Date().toISOString();
- await db.execute('BEGIN TRANSACTION;');
- try{
-  await db.run('UPDATE medication_schedules SET recurrence_type=?,interval_value=?,weekdays_json=?,times_json=?,start_date=?,end_date=?,snooze_minutes=?,updated_at=? WHERE id=? AND is_active=1;',[v.recurrence,v.intervalDays??1,v.weekdays?.length?JSON.stringify([...new Set(v.weekdays)].sort()):null,JSON.stringify(scheduleTimes(v)),v.startDate,v.endDate||null,v.snoozeMinutes??5,now,scheduleId]);
-  const removed=await db.query("SELECT COUNT(*) AS count FROM scheduled_doses WHERE schedule_id=? AND status='pending' AND due_at>?;",[scheduleId,now]);
-  const count=Number((removed.values?.[0] as {count?:number}|undefined)?.count??0);
-  await db.run("DELETE FROM scheduled_doses WHERE schedule_id=? AND status='pending' AND due_at>?;",[scheduleId,now]);
-  await db.run('INSERT INTO audit_logs(id,entity_type,entity_id,action,occurred_at,change_summary) VALUES(?,?,?,?,?,?);',[id(),'medication_schedule',scheduleId,'schedule_updated',now,`Updated schedule; removed ${count} pending future dose(s) for regeneration.`]);
-  await db.execute('COMMIT;');
+ await applyScheduleEditWithDatabase(db,scheduleId,{recurrence:v.recurrence,intervalDays:v.intervalDays??1,weekdaysJson:v.weekdays?.length?JSON.stringify([...new Set(v.weekdays)].sort()):null,timesJson:JSON.stringify(scheduleTimes(v)),startDate:v.startDate,endDate:v.endDate||null,snoozeMinutes:v.snoozeMinutes??5},now,id);
   await ensureUpcomingDoses();
   const saved=(await listSchedules()).find(x=>x.id===scheduleId);
   if(!saved)throw Error('Schedule updated but could not be reloaded.');
