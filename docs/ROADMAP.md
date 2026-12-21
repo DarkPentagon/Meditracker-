@@ -38,7 +38,7 @@
 - [x] Edit or cancel active schedules without deleting confirmed dose history.
 - [x] Multiple reminder times per schedule, with validation and stable dose identity.
 - [x] Custom interval recurrence (every 1–365 days) anchored to the schedule start date and bounded by the optional end date.
-- [ ] Calendar view of scheduled and recorded doses, using Asia/Manila dates.
+- [x] Month calendar view for scheduled and recorded doses, with selected-day details and Asia/Manila date-range queries.
 - [ ] Notification action handling for Taken, Skip, and Snooze; actions must be idempotent.
 - [ ] Configurable reminder sound and vibration using supported Android notification channels.
 - [ ] Reconcile pending notifications after app launch, Android reboot, time changes, and timezone changes.
