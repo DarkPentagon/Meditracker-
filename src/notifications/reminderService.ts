@@ -1,9 +1,9 @@
 import {Capacitor} from '@capacitor/core';
 import {LocalNotifications} from '@capacitor/local-notifications';
 import {ensureUpcomingDoses,listUpcomingDoses,setDoseNotificationId,type UpcomingDose} from '../database/scheduleRepository';
+import {stableNotificationId} from './notificationId';
 
 const DOSE_ACTION_TYPE_ID='meditracker-dose-actions';
-function stableNotificationId(value:string):number{let hash=2166136261;for(let i=0;i<value.length;i++){hash^=value.charCodeAt(i);hash=Math.imul(hash,16777619)}return (hash>>>0)%2000000000+1}
 
 export async function requestReminderPermission():Promise<boolean>{
   if(!Capacitor.isNativePlatform())throw new Error('Notifications are available in the installed Android app, not browser preview.');
