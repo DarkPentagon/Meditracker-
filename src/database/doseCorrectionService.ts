@@ -9,7 +9,7 @@ export async function correctDoseOutcomeWithDatabase(db:DoseCorrectionDatabase,d
   if(!row)throw new Error('This dose has no confirmed record to correct.');
   if(row.outcome===outcome)throw new Error('Choose a different outcome before saving the correction.');
   await db.run('INSERT INTO dose_log_corrections(id,dose_log_id,previous_outcome,corrected_outcome,previous_actual_taken_at,previous_reason,correction_reason,corrected_at,created_at) VALUES(?,?,?,?,?,?,?,?,?);',[makeId(),row.id,row.outcome,outcome,row.actual_taken_at,row.reason,reason,now,now]);
-  await db.run('UPDATE dose_logs SET outcome=?,actual_taken_at=NULL,reason=? WHERE id=?;',[outcome,reason,row.id]);
+  await db.run('UPDATE dose_logs SET outcome=?,actual_taken_at=NULL WHERE id=?;',[outcome,row.id]);
   await db.run('UPDATE scheduled_doses SET status=?,updated_at=? WHERE id=?;',[outcome,now,doseId]);
   await db.execute('COMMIT;');
  }catch(error){await db.execute('ROLLBACK;').catch(()=>undefined);throw error}
